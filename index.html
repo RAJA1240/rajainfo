@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 RAJA SHARMA - REAL NUMBER INFO 🚨</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Courier New', monospace; }
+        body { background: #000; color: #0f0; min-height: 100vh; overflow-x: hidden; }
+        
+        /* Hacker RGB Effect */
+        .hacker-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, #ff000022 25%, transparent 25%),
+                linear-gradient(-45deg, #00ff0022 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #0000ff22 75%),
+                linear-gradient(-45deg, transparent 75%, #ffff0022 75%);
+            background-size: 100px 100px;
+            z-index: -2;
+            animation: scan 10s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        
+        .matrix-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(transparent 90%, #0f02 90%);
+            background-size: 100% 10px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: matrix 20s linear infinite;
+        }
+        
+        @keyframes matrix {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 1000px; }
+        }
+        
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        /* Header Styles */
+        .header { 
+            text-align: center; 
+            padding: 30px 0; 
+            border-bottom: 3px solid #0f0;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(0, 255, 0, 0.1) 50%, 
+                transparent 70%);
+            animation: shine 3s linear infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            color: #0f0;
+            text-shadow: 
+                0 0 10px #0f0,
+                0 0 20px #0f0,
+                0 0 40px #0f0;
+            margin-bottom: 10px;
+            position: relative;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 10px #0f0, 0 0 20px #0f0, 0 0 30px #0f0; }
+            100% { text-shadow: 0 0 20px #0f0, 0 0 30px #0f0, 0 0 40px #0f0, 0 0 50px #0f0; }
+        }
+        
+        .subtitle {
+            color: #ff00ff;
+            font-size: 18px;
+            margin-top: 10px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        
+        /* Main Box */
+        .main-box {
+            background: rgba(0, 20, 0, 0.9);
+            border: 3px solid #0f0;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 0 30px #0f0,
+                inset 0 0 20px rgba(0, 255, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-box::before {
+            content: 'ACCESS GRANTED';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #0f0;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+        
+        /* Input Section */
+        .input-section { margin-bottom: 30px; }
+        
+        .input-label {
+            display: block;
+            color: #00ffff;
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px #00ffff;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        #phoneInput {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #0f0;
+            color: #0f0;
+            font-size: 20px;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        #phoneInput:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 20px #00ffff;
+            background: rgba(0, 10, 0, 0.9);
+        }
+        
+        #phoneInput::placeholder {
+            color: #0a0;
+            opacity: 0.7;
+        }
+        
+        #searchBtn {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #000, #0a0);
+            color: #0f0;
+            border: 2px solid #0f0;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        #searchBtn:hover {
+            background: linear-gradient(45deg, #0a0, #0f0);
+            color: #000;
+            box-shadow: 0 0 30px #0f0;
+            transform: translateY(-2px);
+        }
+        
+        #searchBtn:active {
+            transform: translateY(0);
+        }
+        
+        .status-bar {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        #statusText {
+            color: #00ff00;
+            font-weight: bold;
+            text-shadow: 0 0 5px #00ff00;
+        }
+        
+        /* Results Section */
+        #resultsContainer {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-box {
+            background: rgba(0, 10, 0, 0.9);
+            border: 2px solid #ff00ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px #ff00ff;
+        }
+        
+        .result-header {
+            color: #00ffff;
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ff00ff;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        .data-row {
+            display: flex;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            border-left: 4px solid #0f0;
+        }
+        
+        .data-label {
+            color: #ff00ff;
+            font-weight: bold;
+            min-width: 180px;
+            text-shadow: 0 0 5px #ff00ff;
+        }
+        
+        .data-value {
+            color: #00ff00;
+            flex: 1;
+            word-break: break-word;
+            text-shadow: 0 0 5px #00ff00;
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            margin: 20px 0;
+        }
+        
+        .hacker-loader {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+        
+        .hacker-loader div {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 8px solid transparent;
+            border-top-color: #0f0;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .hacker-loader div:nth-child(2) {
+            border: 8px solid transparent;
+            border-bottom-color: #ff00ff;
+            animation: spin 1.5s linear infinite reverse;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: #00ffff;
+            font-size: 18px;
+            margin-top: 20px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        /* Error Box */
+        .error-box {
+            display: none;
+            background: rgba(40, 0, 0, 0.9);
+            border: 3px solid #ff0000;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 0 30px #ff0000;
+            animation: errorPulse 1s infinite alternate;
+        }
+        
+        @keyframes errorPulse {
+            from { box-shadow: 0 0 30px #ff0000; }
+            to { box-shadow: 0 0 50px #ff0000; }
+        }
+        
+        .error-header {
+            color: #ff0000;
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+        
+        .error-text {
+            color: #ff6666;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 2px solid #0f0;
+            margin-top: 50px;
+        }
+        
+        .credit {
+            color: #00ffff;
+            font-size: 16px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+        
+        .copyright {
+            color: #0a0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Terminal Effect */
+        .terminal-line {
+            overflow: hidden;
+            border-right: 2px solid #0f0;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #0f0 }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title { font-size: 32px; }
+            .input-group { flex-direction: column; }
+            .data-row { flex-direction: column; }
+            .data-label { min-width: auto; margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="hacker-bg"></div>
+    <div class="matrix-effect"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">🔍 RAJA NUMBER INFO 🔍</h1>
+            <p class="subtitle">REAL TIME MOBILE NUMBER DATABASE ACCESS</p>
+            <p class="terminal-line" style="color:#00ff00; margin-top:20px;">
+                >> SYSTEM: ONLINE | API: CONNECTED | DATABASE: ACTIVE
+            </p>
+        </div>
+        
+        <!-- Main Box -->
+        <div class="main-box">
+            <div class="input-section">
+                <label class="input-label">ENTER 10-DIGIT MOBILE NUMBER:</label>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="phoneInput" 
+                        placeholder="Example: 9997292945"
+                        maxlength="10"
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn">
+                        <span style="color:#0f0">HACK</span> DATABASE
+                    </button>
+                </div>
+                
+                <div class="status-bar">
+                    >> STATUS: <span id="statusText">READY FOR INPUT...</span>
+                </div>
+            </div>
+            
+            <!-- Loading Animation -->
+            <div class="loading" id="loadingSection">
+                <div class="hacker-loader">
+                    <div></div>
+                    <div></div>
+                </div>
+                <p class="loading-text" id="loadingText">INITIATING CONNECTION...</p>
+            </div>
+            
+            <!-- Error Box -->
+            <div class="error-box" id="errorBox">
+                <div class="error-header">⚠️ CONNECTION ERROR</div>
+                <div class="error-text" id="errorText"></div>
+            </div>
+            
+            <!-- Results Container -->
+            <div id="resultsContainer">
+                <!-- Results will be inserted here -->
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p class="credit">🚀 DEVELOPED BY: <strong>RAJA SHARMA (DELVEPOR)</strong></p>
+            <p class="credit">🔧 API PROVIDER: <strong>rajasharma/strong></p>
+            <p class="copyright">© 2024 REAL NUMBER INFO SYSTEM | ALL DATA FROM PUBLIC DATABASES</p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('phoneInput');
+            const searchBtn = document.getElementById('searchBtn');
+            const statusText = document.getElementById('statusText');
+            const loadingSection = document.getElementById('loadingSection');
+            const loadingText = document.getElementById('loadingText');
+            const errorBox = document.getElementById('errorBox');
+            const errorText = document.getElementById('errorText');
+            const resultsContainer = document.getElementById('resultsContainer');
+            
+            // Auto-focus and auto-select
+            phoneInput.focus();
+            phoneInput.select();
+            
+            // Set sample number
+            phoneInput.value = '9997292945';
+            statusText.innerHTML = 'SAMPLE NUMBER LOADED: 9997292945';
+            
+            // Enter key support
+            phoneInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchBtn.click();
+                }
+            });
+            
+            // Only allow numbers
+            phoneInput.addEventListener('input', function() {
+                this.value = this.value.replace(/\D/g, '');
+                if (this.value.length === 10) {
+                    statusText.innerHTML = 'READY TO SEARCH: ' + this.value;
+                    statusText.style.color = '#00ff00';
+                } else if (this.value.length > 0) {
+                    statusText.innerHTML = 'ENTER 10 DIGITS: ' + this.value.length + '/10';
+                    statusText.style.color = '#ffff00';
+                } else {
+                    statusText.innerHTML = 'ENTER MOBILE NUMBER';
+                    statusText.style.color = '#00ffff';
+                }
+            });
+            
+            // Search button click
+            searchBtn.addEventListener('click', function() {
+                const phoneNumber = phoneInput.value.trim();
+                
+                // Validate
+                if (!phoneNumber || !/^\d{10}$/.test(phoneNumber)) {
+                    statusText.innerHTML = '❌ INVALID: ENTER 10 DIGITS';
+                    statusText.style.color = '#ff0000';
+                    phoneInput.focus();
+                    phoneInput.select();
+                    return;
+                }
+                
+                // Hide previous results/errors
+                resultsContainer.style.display = 'none';
+                errorBox.style.display = 'none';
+                
+                // Show loading
+                loadingSection.style.display = 'block';
+                statusText.innerHTML = '🔍 SEARCHING: ' + phoneNumber;
+                statusText.style.color = '#00ffff';
+                
+                // Start loading animation
+                const loadingPhrases = [
+                    "CONNECTING TO DATABASE...",
+                    "BYPassing SECURITY...",
+                    "ACCESSING RECORDS...",
+                    "RETRIEVING INFORMATION...",
+                    "DECRYPTING DATA..."
+                ];
+                
+                let phraseIndex = 0;
+                const loadingInterval = setInterval(() => {
+                    loadingText.textContent = loadingPhrases[phraseIndex];
+                    phraseIndex = (phraseIndex + 1) % loadingPhrases.length;
+                }, 800);
+                
+                // Use CORS proxy directly
+                const proxyUrl = 'https://api.allorigins.win/raw?url=';
+                const apiUrl = `https://numinfoapiovttr.vercel.app/?num=${phoneNumber}`;
+                const finalUrl = proxyUrl + encodeURIComponent(apiUrl);
+                
+                // Create timeout
+                const timeout = setTimeout(() => {
+                    clearInterval(loadingInterval);
+                    loadingSection.style.display = 'none';
+                    showError('REQUEST TIMEOUT - TRY AGAIN');
+                }, 15000);
+                
+                // Make request
+                fetch(finalUrl)
+                    .then(response => {
+                        clearTimeout(timeout);
+                        clearInterval(loadingInterval);
+                        
+                        if (!response.ok) {
+                            throw new Error(`HTTP ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        loadingSection.style.display = 'none';
+                        
+                        if (data && data.status && data.results) {
+                            displayResults(data);
+                            statusText.innerHTML = '✅ DATA FOUND: ' + phoneNumber;
+                            statusText.style.color = '#00ff00';
+                        } else {
+                            showError('NO DATA AVAILABLE FOR THIS NUMBER');
+                        }
+                    })
+                    .catch(error => {
+                        clearTimeout(timeout);
+                        clearInterval(loadingInterval);
+                        loadingSection.style.display = 'none';
+                        
+                        // Try alternative method if first fails
+                        setTimeout(() => tryAlternativeMethod(phoneNumber), 500);
+                    });
+            });
+            
+            // Alternative fetch method
+            function tryAlternativeMethod(phoneNumber) {
+                statusText.innerHTML = '🔄 TRYING ALTERNATIVE METHOD...';
+                statusText.style.color = '#ffff00';
+                
+                // Create script tag for JSONP method
+                const script = document.createElement('script');
+                const callbackName = 'jsonpCallback_' + Date.now();
+                
+                window[callbackName] = function(data) {
+                    delete window[callbackName];
+                    document.body.removeChild(script);
+                    
+                    if (data && data.status && data.results) {
+                        displayResults(data);
+                        statusText.innerHTML = '✅ DATA FOUND (JSONP): ' + phoneNumber;
+                        statusText.style.color = '#00ff00';
+                    } else {
+                        showError('API RETURNED NO DATA');
+                    }
+                };
+                
+                // Create error handler
+                script.onerror = function() {
+                    delete window[callbackName];
+                    document.body.removeChild(script);
+                    showError('ALL METHODS FAILED - CHECK INTERNET CONNECTION');
+                };
+                
+                // Set timeout for JSONP
+                setTimeout(function() {
+                    if (window[callbackName]) {
+                        delete window[callbackName];
+                        document.body.removeChild(script);
+                        showError('CONNECTION TIMEOUT');
+                    }
+                }, 10000);
+                
+                // Create URL with callback
+                script.src = `https://numinfoapiovttr.vercel.app/?num=${phoneNumber}&callback=${callbackName}`;
+                document.body.appendChild(script);
+            }
+            
+            // Display results
+            function displayResults(data) {
+                resultsContainer.innerHTML = '';
+                resultsContainer.style.display = 'block';
+                
+                // Create main result box
+                const resultBox = document.createElement('div');
+                resultBox.className = 'result-box';
+                
+                // Add header
+                const header = document.createElement('div');
+                header.className = 'result-header';
+                header.innerHTML = `🎯 INFORMATION FOUND (${data.results.count} RECORDS)`;
+                resultBox.appendChild(header);
+                
+                // Display first/main result
+                if (data.results.results && data.results.results.length > 0) {
+                    const mainResult = data.results.results[0];
+                    
+                    const rows = [
+                        { label: '📱 MOBILE NUMBER', value: mainResult.mobile || 'N/A' },
+                        { label: '👤 NAME', value: mainResult.name || 'NOT AVAILABLE' },
+                        { label: '👨 FATHER\'S NAME', value: mainResult.fname || 'NOT AVAILABLE' },
+                        { label: '🏠 ADDRESS', value: formatAddress(mainResult.address) || 'NOT AVAILABLE' },
+                        { label: '🌍 CIRCLE', value: mainResult.circle || 'NOT AVAILABLE' },
+                        { label: '📞 ALTERNATE NUMBER', value: mainResult.alt || 'NONE' },
+                        { label: '🆔 ID', value: mainResult.id || 'N/A' }
+                    ];
+                    
+                    rows.forEach(row => {
+                        const rowDiv = document.createElement('div');
+                        rowDiv.className = 'data-row';
+                        rowDiv.innerHTML = `
+                            <div class="data-label">${row.label}</div>
+                            <div class="data-value">${row.value}</div>
+                        `;
+                        resultBox.appendChild(rowDiv);
+                    });
+                }
+                
+                // Add API info
+                const apiInfo = document.createElement('div');
+                apiInfo.className = 'data-row';
+                apiInfo.style.marginTop = '20px';
+                apiInfo.style.borderLeftColor = '#00ffff';
+                apiInfo.innerHTML = `
+                    <div class="data-label">🔧 API INFO</div>
+                    <div class="data-value">
+                        Developer: ${data.branding?.developer || 'rajasharma'} | 
+                        Server: ${data.branding?.server || 'Nagis-OSINT-Engine'} | 
+                        Search Time: ${data.results.search_time}
+                    </div>
+                `;
+                resultBox.appendChild(apiInfo);
+                
+                resultsContainer.appendChild(resultBox);
+                
+                // Scroll to results
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Format address
+            function formatAddress(address) {
+                if (!address) return '';
+                return address
+                    .replace(/S\/O:/g, 'Son of: ')
+                    .replace(/S\/O /g, 'Son of ')
+                    .replace(/([a-z])([A-Z])/g, '$1 $2')
+                    .replace(/(\d)([A-Z])/g, '$1 $2')
+                    .replace(/([A-Z])([A-Z][a-z])/g, '$1 $2');
+            }
+            
+            // Show error
+            function showError(message) {
+                errorText.textContent = message;
+                errorBox.style.display = 'block';
+                statusText.innerHTML = '❌ ERROR: ' + message.substring(0, 30) + '...';
+                statusText.style.color = '#ff0000';
+                
+                // Scroll to error
+                errorBox.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Test API on load
+            function testAPI() {
+                const testNumber = '9997292945';
+                const testUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://numinfoapiovttr.vercel.app/?num=${testNumber}`)}`;
+                
+                fetch(testUrl, { method: 'HEAD' })
+                    .then(() => {
+                        statusText.innerHTML = '✅ API CONNECTED - READY TO USE';
+                        statusText.style.color = '#00ff00';
+                    })
+                    .catch(() => {
+                        statusText.innerHTML = '⚠️ USING FALLBACK METHODS';
+                        statusText.style.color = '#ffff00';
+                    });
+            }
+            
+            // Run test on load
+            setTimeout(testAPI, 1000);
+        });
+    </script>
+</body>
+</html>
